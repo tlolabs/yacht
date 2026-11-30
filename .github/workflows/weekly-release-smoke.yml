@@ -1,8 +1,8 @@
 name: Weekly tagged-release smoke
 on:
   schedule:
-    # Sunday 08:17 PST / 09:17 PDT. GitHub schedules may start later.
-    - cron: '17 16 * * 0'
+    # Friday 08:17 PST / 09:17 PDT. GitHub schedules may start later.
+    - cron: '17 16 * * 5'
   workflow_dispatch:
     inputs:
       tag:
