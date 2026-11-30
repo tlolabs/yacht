@@ -36,7 +36,7 @@ YACHT source is declared under the repository [LICENSE](LICENSE). Third-party so
 | Apple system frameworks | macOS native interface and preview | Apple platform terms; supplied by macOS |
 | GTK 4, libadwaita, WebKitGTK, PyGObject, Python | Historical Linux native interface and preview | Distribution packages and their respective licenses; installed by the OS package manager |
 
-No third-party source or artwork is vendored in the tracked repository. The icon artwork is documented as original in `assets/icons/README.md`. Do not remove upstream notices from published runtime files. Windows packaging must include the applicable Microsoft license and notice texts when those files are redistributed. The [audit](docs/LICENSE_AUDIT.md) distinguishes YACHT's GPL source license, the combined Windows package, and SignPath eligibility.
+No third-party source or artwork is vendored in the tracked repository. The icon artwork is documented as original in `assets/icons/README.md`. Do not remove upstream notices from published runtime files. Windows packaging must include the applicable Microsoft license and notice texts when those files are redistributed. The [audit](docs/LICENSE_AUDIT.md) distinguishes YACHT's GPL source license and the combined Windows package.
 
 ## Update components
 

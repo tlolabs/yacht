@@ -35,7 +35,7 @@ jobs:
           OLDER_VERSION: ${{ inputs.older_version || '2.1.1' }}
         run: cargo run --locked -p tlo-updater --bin tlo-release -- qualify "$EXPECTED_TAG" target/published-update config/update-trust.json "$OLDER_VERSION"
       - name: Explain qualification boundary
-        run: echo 'Discovery, signatures and digests passed. Native installation qualification must be recorded separately on all six targets.'
+        run: echo 'Discovery, signatures and digests passed. Native installation qualification must be recorded separately for each authenticated update target.'
   report-failures:
     name: Consolidated update failure report
     if: ${{ always() && (github.event_name == 'workflow_dispatch' || (!github.event.release.draft && !github.event.release.prerelease)) }}

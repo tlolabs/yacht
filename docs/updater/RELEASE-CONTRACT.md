@@ -58,14 +58,14 @@ and semantic version ordering uses `semver`, including `1.10.0 > 1.9.0`.
 1. Configure public roots/identities in `config/update-trust.json`; commit only
    public material. Thomas Lothian owns and approves release/signing keys. Protect
    private keys in managed CI secrets or an ephemeral local keychain. No new paid
-   service is required by this design; existing platform signing policy remains.
+   service is required by this design. Windows remains manual-download only.
 2. Bump the Cargo version; run sync, native generation, source contract checks,
    locked Rust/native tests. Create the authorized annotated stable tag. The tag
    checker verifies its version and checked-out commit; cryptographic tag signing
    is optional. The updater's separate artifact and feed signatures remain required.
-3. Build all six targets from that commit. Developer ID-sign nested macOS code,
-   hardened runtime, notarize/staple/verify. Use the project's Azure Artifact
-   Signing policy on Windows and verify shipped native binaries and installer.
+3. Build the four authenticated-update targets from that commit. Developer ID-sign
+   nested macOS code, hardened runtime, notarize/staple/verify. Windows manual
+   downloads are packaged separately and excluded from feed metadata.
    Build real Linux AppImages, GPG-sign and attest them. Current CI does not yet
    automate all these production steps; missing credentials cannot fall back to
    unsigned production artifacts.
@@ -73,8 +73,8 @@ and semantic version ordering uses `semver`, including `1.10.0 > 1.9.0`.
    platform signatures. Produce `<artifact>.verification.json` binding
    `application_id`, `version`, `platform`, `arch`, `sha256`, `native_identity`, and
    `native_verified: true`. For macOS also retain codesign, stapler and Gatekeeper
-   logs; for Windows Authenticode evidence; for Linux GPG fingerprint and verified
-   GitHub provenance. This evidence producer is still missing for Windows/Linux;
+   logs; for Linux GPG fingerprint and verified GitHub provenance. This evidence
+   producer is still missing for Linux;
    do not fabricate reports to satisfy the metadata gate.
 5. On macOS obtain pinned Sparkle tools with `bash script/prepare_sparkle.sh`.
    Supply `RELEASE_TAG`, read-only `GH_TOKEN`, `GH_REPO`, `TLO_UPDATE_KEY_ID`,
@@ -82,7 +82,7 @@ and semantic version ordering uses `semver`, including `1.10.0 > 1.9.0`.
    approved secret environment. Sparkle receives its key through stdin, not argv.
    Run `python3 script/build_update_metadata.py <assets> --sparkle-tools
    <pinned-Sparkle-directory>/bin`. The command verifies the tag/version,
-   all six evidence records/digests, and delegates feed signing to Sparkle. The
+   all four evidence records/digests, and delegates feed signing to Sparkle. The
    generic `tlo-release` sign/verify tool can be used by other apps; it checks
    cryptography/digests, not native signing or release authority by itself.
 6. Publish only those verified artifacts and metadata to the same stable GitHub
@@ -90,7 +90,7 @@ and semantic version ordering uses `semver`, including `1.10.0 > 1.9.0`.
    in this change. The existing native workflow still builds development artifacts;
    full production publication automation remains open.
 7. The `Published update authentication` workflow discovers/downloads/verifies all
-   six assets through the real latest endpoint from an older version. It has only
+   four authenticated update assets through the real latest endpoint from an older version. It has only
    read permissions. It checks authentication, **not native installation**. Record
    the separate older-to-newer installation evidence before calling a release
    qualified. An older non-latest release cannot pass this latest-channel check.

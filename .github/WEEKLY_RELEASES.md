@@ -55,9 +55,8 @@ changes after a genuine attempt, publication fails and that attempt stays
 consumed; it does not silently retry. No release or tag is created,
 no existing bytes are overwritten, and GitHub Latest is never changed.
 
-Publication uploads direct-download archives and checksums only. Existing
-Windows signing remains optional for these direct downloads; no certificate is
-enrolled by this workflow and unsigned downloads are not signed update packages.
+Publication uploads direct-download archives and checksums only. Windows
+packages are unsigned manual downloads, not authenticated updates.
 Authenticated update feeds, keys and client verification remain untouched.
 No macOS artifacts are built or changed here.
 

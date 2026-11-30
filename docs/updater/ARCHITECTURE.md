@@ -37,15 +37,10 @@ stapler and Gatekeeper checks are not a substitute for that runtime requirement.
 Do not qualify or enable production updates until an enforceable, reviewed native
 validation integration is implemented and tested. No platform protection is disabled.
 
-Use YACHT's existing interactive Inno Setup package for Windows, with Authenticode
-validation and an exact expected certificate subject in addition to the signed
-SHA-256. The UI downloads and verifies, then reveals the installer and asks the
-user to export, quit and run it. Downloads must match both the version and signed
-digest offered to the user; a changed release requires checking and confirming again. It never replaces running portable files, kills
-processes or launches a downloaded artifact. This is a conservative assisted
-installation, not a qualified silent updater. `CloseApplications=no` prevents
-Inno Setup from closing user work automatically. Settings remain in LocalAppData.
-A full installer-driven restart transaction still requires Windows qualification.
+Windows ZIP and Inno Setup packages are manual downloads only. The production
+feed omits Windows and the Windows updater fails closed. The legacy native
+verification remains intact; manual packages are never fed to it.
+`CloseApplications=no` continues to protect running user work during manual setup.
 
 Linux currently has no deployable YACHT AppImage. The shared contract supports
 AppImages and verifies their signed metadata/downloads. GTK exposes periodic and
@@ -158,7 +153,7 @@ Production updates are **unqualified and disabled by default**. The updater enfo
 | :--- | :--- | :--- | :--- | :--- |
 | macOS | ARM64 | Apple Developer ID Team ID (`VR64M92P2M`) + Notarization | **Unqualified / Disabled** | Requires production Apple Developer ID certificate, Xcode notarization submission, and physical older-to-newer upgrade test. |
 | macOS | x86_64 | Apple Developer ID Team ID (`VR64M92P2M`) + Notarization | **Unqualified / Disabled** | Same as macOS ARM64; requires Intel/Rosetta verification on physical runner. |
-| Windows | x64 | Authenticode EV Code Signing (`windows_publisher`) | **Unqualified / Disabled** | Assisted installer flow implemented; full silent/automated installer qualification requires Windows Hardware Lab Kit (HLK) / physical VM test. |
-| Windows | ARM64 | Authenticode EV Code Signing (`windows_publisher`) | **Unqualified / Disabled** | Same as Windows x64; requires physical ARM64 Windows device testing. |
+| Windows | x64 | Manual downloads | **Disabled** | Runtime verification retained for legacy updates, not a publication requirement Kit (HLK) / physical VM test. |
+| Windows | ARM64 | Manual downloads | **Disabled** | Same policy as Windows x64. |
 | Linux | x64 | Pinned GPG Key Fingerprint (`linux_gpg_fingerprint`) | **Unqualified / Disabled** | Deployable AppImage pipeline and atomic in-place replacement adapter not yet implemented. |
 | Linux | ARM64 | Pinned GPG Key Fingerprint (`linux_gpg_fingerprint`) | **Unqualified / Disabled** | Same as Linux x64; requires ARM64 AppImage pipeline and testing. |

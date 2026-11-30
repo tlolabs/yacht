@@ -29,6 +29,5 @@ if a.production:
     require(trust["keys"], "Production manifest public keys are not configured")
     require(len(base64.b64decode(trust["sparkle_public_key"], validate=True)) == 32, "Sparkle public key missing")
     require(re.fullmatch(r"[A-Z0-9]{10}", trust["macos_team_id"]), "Developer ID team missing")
-    require(trust["windows_publisher"], "Authenticode publisher missing")
     require(re.fullmatch(r"[A-F0-9]{40}|[A-F0-9]{64}", trust["linux_gpg_fingerprint"]), "Linux fingerprint missing")
 print("Update source contract verified" + (" (production trust configured)" if a.production else " (production trust may be unconfigured)"))

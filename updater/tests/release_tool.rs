@@ -13,7 +13,7 @@ fn release_tool_signs_roundtrips_and_rejects_artifact_and_version_mismatch() {
     let dir = tempfile::tempdir().unwrap();
     let root = dir.path();
     let key = Ed25519KeyPair::from_seed_unchecked(&[42; 32]).unwrap();
-    let trust = serde_json::json!({"application_id":"org.tlo.test","repository":"tlolabs/test","keys":{"test":B64.encode(key.public_key().as_ref())},"windows_publisher":"test-publisher","macos_team_id":"test-team","linux_gpg_fingerprint":"test-gpg"});
+    let trust = serde_json::json!({"application_id":"org.tlo.test","repository":"tlolabs/test","keys":{"test":B64.encode(key.public_key().as_ref())},"macos_team_id":"test-team","linux_gpg_fingerprint":"test-gpg"});
     let config = root.join("trust.json");
     fs::write(&config, serde_json::to_vec(&trust).unwrap()).unwrap();
     let now = SystemTime::now()
@@ -38,7 +38,6 @@ fn release_tool_signs_roundtrips_and_rejects_artifact_and_version_mismatch() {
     };
     for (platform, format, identity, suffix) in [
         ("macos", "sparkle-zip", "test-team", "zip"),
-        ("windows", "inno-setup", "test-publisher", "exe"),
         ("linux", "appimage", "test-gpg", "AppImage"),
     ] {
         for arch in ["x64", "arm64"] {
@@ -113,6 +112,16 @@ fn release_tool_signs_roundtrips_and_rejects_artifact_and_version_mismatch() {
         String::from_utf8_lossy(&result.stderr)
     );
     assert!(invoke("verify", &envelope, "2.0.0").status.success());
+    assert_eq!(fs::read_to_string(&sums).unwrap().lines().count(), 4);
+    let mut windows = m.assets[0].clone();
+    windows.platform = "windows".into();
+    m.assets.push(windows);
+    fs::write(&spec, serde_json::to_vec(&m).unwrap()).unwrap();
+    let result = invoke("sign", &spec, "2.0.0");
+    assert!(!result.status.success());
+    assert!(
+        String::from_utf8_lossy(&result.stderr).contains("Windows packages are manual downloads")
+    );
     fs::write(root.join(&m.assets[0].filename), b"substituted").unwrap();
     assert!(!invoke("verify", &envelope, "2.0.0").status.success());
 }

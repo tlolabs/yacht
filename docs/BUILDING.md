@@ -107,8 +107,8 @@ application. Runtime smoke tests isolate preference writes.
 
 The package script copies Qt license notices into `ThirdPartyLicenses/` before making the ZIP or installer.
 
-Set YACHT_SIGNING_THUMBPRINT to a certificate in the signing user's certificate
-store and make signtool available to sign/verify app, core DLL, CLI and installer.
+Windows packages are unsigned manual downloads. The packaging script checks
+its bundled runtime and smoke-tests the CLI.
 Without credentials development packages still build. Import a secret certificate
 into an ephemeral CI store before packaging and remove it afterward; no password
 or certificate belongs in source. Timestamping uses the signing service configured

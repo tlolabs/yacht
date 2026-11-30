@@ -16,14 +16,12 @@ struct Trust {
     application_id: String,
     repository: String,
     keys: BTreeMap<String, String>,
-    windows_publisher: String,
     macos_team_id: String,
     linux_gpg_fingerprint: String,
 }
 fn policy(t: &Trust, platform: &str, arch: &str, installed: &str) -> Policy {
     let (format, identity) = match platform {
         "macos" => ("sparkle-zip", &t.macos_team_id),
-        "windows" => ("inno-setup", &t.windows_publisher),
         _ => ("appimage", &t.linux_gpg_fingerprint),
     };
     Policy {
@@ -67,12 +65,22 @@ fn run() -> Result<()> {
         // Discover exactly as an older installed client would. Does not qualify installation.
         let client = Client::new()?;
         fs::create_dir_all(assets)?;
-        for platform in ["macos", "windows", "linux"] {
+        for platform in ["macos", "linux"] {
             for arch in ["x64", "arm64"] {
                 let p = policy(&trust, platform, arch, &args[5]);
                 let u = client
                     .check(&p, None, now)?
                     .ok_or("No newer compatible published release")?;
+                if u.manifest()
+                    .assets
+                    .iter()
+                    .any(|asset| asset.platform == "windows")
+                {
+                    return Err(
+                        "Windows packages are manual downloads, not production update targets"
+                            .into(),
+                    );
+                }
                 if u.manifest().tag != args[2] {
                     return Err("Latest release differs from expected tag".into());
                 }
@@ -88,6 +96,11 @@ fn run() -> Result<()> {
         let mut m: Manifest = serde_json::from_slice(&fs::read(&args[2])?)?;
         if m.version != args[5] {
             return Err("Manifest/application version disagreement".into());
+        }
+        if m.assets.iter().any(|asset| asset.platform == "windows") {
+            return Err(
+                "Windows packages are manual downloads, not production update targets".into(),
+            );
         }
         for a in &mut m.assets {
             // Reject path traversal before opening any candidate.
@@ -133,7 +146,7 @@ fn run() -> Result<()> {
         return Err("Unknown release command".into());
     };
     let mut sums = String::new();
-    for platform in ["macos", "windows", "linux"] {
+    for platform in ["macos", "linux"] {
         for arch in ["x64", "arm64"] {
             let p = policy(&trust, platform, arch, "0.0.0");
             if p.native_identity.is_empty() {
@@ -141,6 +154,15 @@ fn run() -> Result<()> {
             }
             let u = verify(&bytes, &p, None, now)?
                 .ok_or("Release is missing a required production target")?;
+            if u.manifest()
+                .assets
+                .iter()
+                .any(|asset| asset.platform == "windows")
+            {
+                return Err(
+                    "Windows packages are manual downloads, not production update targets".into(),
+                );
+            }
             if u.manifest().version != args[5] {
                 return Err("Manifest/application version mismatch".into());
             }
@@ -162,7 +184,7 @@ fn run() -> Result<()> {
         f.sync_all()?;
         fs::write(assets.join("SHA256SUMS"), sums)?;
     }
-    println!("Signed manifest and all six artifact digests verified. Native signing and installation require separate platform gates.");
+    println!("Signed manifest and all supported production artifact digests verified. Native signing and installation require separate platform gates.");
     Ok(())
 }
 fn main() {

@@ -1,6 +1,6 @@
 # Dependencies
 
-YACHT is a TLO Labs open-source project. Thomas Lothian's original code and artwork are declared GPL-3.0-or-later. Third-party components retain their own terms. The [licensing audit](LICENSE_AUDIT.md) assesses the Windows package and SignPath eligibility separately.
+YACHT is a TLO Labs open-source project. Thomas Lothian's original code and artwork are declared GPL-3.0-or-later. Third-party components retain their own terms. The [licensing audit](LICENSE_AUDIT.md) assesses the Windows package separately.
 
 Versions are controlled by Cargo.lock, rust-toolchain.toml, CMake and Qt 6,
 plus the committed Xcode SwiftPM resolution for Sparkle. Regenerate locks through their package manager; commit them with updates.

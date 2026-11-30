@@ -36,7 +36,7 @@ signing identities; the production contract gate fails closed.
 |---|---|
 | YACHT macOS ARM64 | **Not qualified**; local native build succeeded; signed feed/install test still required |
 | YACHT macOS x64 | **Not qualified**; no Intel installation test |
-| YACHT Windows x64/ARM64 | **Not qualified**; native build/Authenticode/installer/settings/restart tests required |
+| YACHT Windows x64/ARM64 | **Manual downloads only**; authenticated updates disabled |
 | YACHT Linux x64/ARM64 | **Not qualified**; AppImage packaging, GPG/provenance adapter and installation machinery remain |
 | ATIV, EnCAP, EWAF, FILLR, Hyper Jump, text2qti | **Not qualified by this chat**; concurrent work is not evidence of successful installation |
 

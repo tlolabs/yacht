@@ -8,6 +8,9 @@ fn run() -> Result<serde_json::Value> {
     let trust: serde_json::Value =
         serde_json::from_str(include_str!("../../../config/update-trust.json"))?;
     let command = std::env::args().nth(1).unwrap_or_else(|| "check".into());
+    if cfg!(windows) && matches!(command.as_str(), "check" | "check-auto" | "download") {
+        return Err("Automatic updates are disabled on Windows. Download the official package from GitHub Releases.".into());
+    }
     let base = if cfg!(windows) {
         std::env::var_os("LOCALAPPDATA")
     } else {

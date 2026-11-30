@@ -28,9 +28,9 @@ def main():
     manifest = dict(schema=1, application_id=trust["application_id"], repository=trust["repository"], channel="stable", version=version, tag=tag, draft=False, prerelease=False, published_at=now, expires_at=now+180*86400, notes_url=f"{base}/tag/{tag}", restart_required=True, migration="none", assets=[])
     # Native verification reports must come from the same CI run and bind the
     # final packaged bytes. They are evidence inputs, not a signature substitute.
-    for platform, minimum, kind, identity in [("macos", "14.0.0", "sparkle-zip", trust["macos_team_id"]), ("windows", "10.0.17763", "inno-setup", trust["windows_publisher"]), ("linux", "2.39.0", "appimage", trust["linux_gpg_fingerprint"])]:
+    for platform, minimum, kind, identity in [("macos", "14.0.0", "sparkle-zip", trust["macos_team_id"]), ("linux", "2.39.0", "appimage", trust["linux_gpg_fingerprint"])]:
         for arch in ["x64", "arm64"]:
-            filename = f"YACHT-macos-{arch}.zip" if platform == "macos" else f"YACHT-{version}-{platform}-{arch}" + ("-setup.exe" if platform == "windows" else ".AppImage")
+            filename = f"YACHT-macos-{arch}.zip" if platform == "macos" else f"YACHT-{version}-linux-{arch}.AppImage"
             artifact = assets / filename
             with artifact.open("rb") as f:
                 digest = hashlib.file_digest(f, "sha256").hexdigest()
