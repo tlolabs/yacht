@@ -1,0 +1,10 @@
+{
+  "bundles": {
+    "com.tlolabs.yacht": {
+      "zip": {
+        "arm64": "yacht-{version}-macos-arm64.zip",
+        "x86_64": "yacht-{version}-macos-x64.zip"
+      }
+    }
+  }
+}
