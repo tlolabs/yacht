@@ -5,7 +5,7 @@ let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().path
 let package = Package(
     name: "Yacht", platforms: [.macOS(.v14)],
     products: [.library(name: "YachtCore", targets: ["YachtCore"]), .executable(name: "YachtApp", targets: ["YachtApp"])],
-    dependencies: [.package(url: "https://github.com/sparkle-project/Sparkle", exact: "2.9.6")],
+    dependencies: [.package(url: "https://github.com/sparkle-project/Sparkle", exact: "2.10.1")],
     targets: [
         .systemLibrary(name: "CYacht", path: "bindings/c"),
         .target(name: "YachtCore", dependencies: ["CYacht"], path: "platform/macos/Sources/YachtCore", linkerSettings: [.unsafeFlags(["-L", root + "/target/swift"]), .linkedLibrary("yacht_ffi"), .linkedLibrary("iconv")]),

@@ -49,7 +49,7 @@ suites simultaneously against the same login session; preserve failed/interrupte
 runs and rerun after the conflicting session ends.
 
 `./script/prepare_sparkle.sh` authenticates the pinned upstream Sparkle tool
-archive. `python3 script/test_sparkle_tools.py build/sparkle/2.9.6/bin` signs and
+archive. `python3 script/test_sparkle_tools.py build/sparkle/2.10.1/bin` signs and
 verifies an offline appcast with a public fixture seed and rejects tampering,
 without accessing the login keychain or contacting a release feed.
 

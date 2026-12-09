@@ -40,7 +40,7 @@ No third-party source or artwork is vendored in the tracked repository. The icon
 
 ## Update components
 
-The macOS frontend embeds [Sparkle 2.9.6](https://github.com/sparkle-project/Sparkle),
+The macOS frontend embeds [Sparkle 2.10.1](https://github.com/sparkle-project/Sparkle),
 under its upstream permissive license. Its full license is shipped as
 `Contents/Resources/Sparkle-LICENSE`. The independent updater uses ring (Ed25519), RustCrypto sha2, semver, reqwest/rustls, base64 and tempfile. See the locked dependency inventory for the full transitive set. webpki-roots contains trust anchor data under CDLA-Permissive-2.0; its full data license text is reproduced below and in `licenses/CDLA-Permissive-2.0.txt`.
 

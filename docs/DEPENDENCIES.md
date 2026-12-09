@@ -19,7 +19,7 @@ No paid services or runtime network APIs are required for conversion.
 | Qt 6 Widgets | Shared presentation and HTML preview | Qt 6.4+, LGPL-3.0 / GPL-3.0 | Windows, Linux, and internal Mac ARM64 |
 | CMake | Build configuration for shared Qt layer | CMake 3.16+ | Windows, Linux, and internal Mac ARM64 |
 | Python 3 | Build/test tooling only | Standard library | Not a shipped GUI dependency |
-| Sparkle 2.9.6 | macOS update UI and authenticated installer | Exact SwiftPM requirement and Xcode Package.resolved | Native signed feeds/archives required |
+| Sparkle 2.10.1 | macOS update UI and authenticated installer | Exact SwiftPM requirement and Xcode Package.resolved | Native signed feeds/archives required |
 | ring / sha2 / semver / reqwest / rustls / base64 | Shared update authentication, comparison and HTTPS | updater/Cargo.toml + Cargo.lock | No application-core dependency |
 | Inno Setup 6 | Per-user Windows installer | CI runner / choco fallback; installer source tracked | Windows packaging only |
 | dpkg-deb / tar / GnuPG | Linux packages/checksums/optional signatures | distribution toolchain | GPG key optional, never committed |

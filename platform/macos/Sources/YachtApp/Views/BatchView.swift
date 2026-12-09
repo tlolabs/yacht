@@ -7,18 +7,19 @@ struct BatchView: View {
         workspace.preferences.appearance == "Dark" ? .dark : workspace.preferences.appearance == "Light" ? .light : nil
     }
     var body: some View {
+        let showsResults = !workspace.batchResults.isEmpty
         VStack(alignment: .leading, spacing: 16) {
             Text("Batch Convert CSVs").font(.title2.bold())
             Text("Save an HTML file beside each of the \(workspace.batchURLs.count) selected inputs, using the current style.")
                 .foregroundStyle(.secondary)
             List {
-                if workspace.batchResults.isEmpty {
+                if !showsResults {
                     ForEach(workspace.batchURLs, id: \.self) { Text($0.path).textSelection(.enabled) }
                 } else {
                     ForEach(Array(workspace.batchResults.enumerated()), id: \.offset) { _, text in Text(text).textSelection(.enabled) }
                 }
             }
-            .accessibilityLabel("Selected files for batch conversion")
+            .accessibilityLabel(showsResults ? Text("Batch conversion results") : Text("Selected files for batch conversion"))
             .frame(minHeight: 180)
 
             Toggle("Replace existing HTML files", isOn: $workspace.batchOverwrite)

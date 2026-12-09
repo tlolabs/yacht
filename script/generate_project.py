@@ -17,7 +17,7 @@ product_test = add('product-tests', isa='PBXFileReference', explicitFileType='wr
 package = add('package', isa='XCLocalSwiftPackageReference', relativePath='.')
 core_product = add('core-product', isa='XCSwiftPackageProductDependency', package=package, productName='YachtCore')
 core_build = add('core-build', isa='PBXBuildFile', productRef=core_product)
-sparkle_package = add('sparkle-package', isa='XCRemoteSwiftPackageReference', repositoryURL='https://github.com/sparkle-project/Sparkle', requirement={'kind':'exactVersion','version':'2.9.6'})
+sparkle_package = add('sparkle-package', isa='XCRemoteSwiftPackageReference', repositoryURL='https://github.com/sparkle-project/Sparkle', requirement={'kind':'exactVersion','version':'2.10.1'})
 sparkle_product = add('sparkle-product', isa='XCSwiftPackageProductDependency', package=sparkle_package, productName='Sparkle')
 sparkle_build = add('sparkle-build', isa='PBXBuildFile', productRef=sparkle_product)
 groups = []

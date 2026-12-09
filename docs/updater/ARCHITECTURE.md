@@ -19,7 +19,7 @@ SHA-256 verification. It adds signed application/repository identity, exact
 versioned URLs, expiry, native signer identity and rollback checks. Existing
 ATIV/EnCAP schemas are not silently reinterpreted as this schema.
 
-Use Sparkle 2.9.6 for macOS scheduling, dialogs, authenticated installation and
+Use Sparkle 2.10.1 for macOS scheduling, dialogs, authenticated installation and
 relaunch. Signed appcasts and release archives use Sparkle's own tooling. This
 intentional platform implementation avoids rewriting mature installation code;
 all metadata is prepared from the same release version and artifacts. An additional
@@ -28,7 +28,7 @@ YACHT URL for the running architecture; Rust uses `semver`. macOS termination
 passes through the application delegate so active imports/exports/batches veto
 termination and pending update restarts require confirmation before discarding work.
 
-**Production trust gap:** pinned Sparkle 2.9.6 verifies its signed feed/archive,
+**Production trust gap:** pinned Sparkle 2.10.1 verifies its signed feed/archive,
 bundle identity and code-signature validity, but a valid EdDSA archive may rotate
 the Developer ID identity or use ad-hoc signing. It does not independently enforce
 YACHT's pinned team and notarization at installation. Its public delegates have

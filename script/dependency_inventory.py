@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import subprocess
 import tomllib
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "docs/dependency-inventory.json"
@@ -94,19 +95,32 @@ def build_spdx_sbom(inventory):
             "supplier": "Organization: TLO Labs",
         }
     ]
-    relationships = []
+    relationships = [{
+        "spdxElementId": "SPDXRef-DOCUMENT",
+        "relationshipType": "DESCRIBES",
+        "relatedSpdxElement": "SPDXRef-Package-YACHT",
+    }]
     for idx, p in enumerate(inventory["packages"], start=1):
         clean_name = re.sub(r"[^a-zA-Z0-9.-]", "-", p["name"])
         clean_ver = re.sub(r"[^a-zA-Z0-9.-]", "-", p["version"])
         pkg_id = f"SPDXRef-Package-{p['ecosystem']}-{clean_name}-{clean_ver}"
         lic = p.get("license", "NOASSERTION")
+        location = p.get("source", "NOASSERTION")
+        if p["ecosystem"] == "cargo":
+            # Cargo still surfaces legacy slash-separated license alternatives.
+            # Keep upstream metadata in the inventory; SPDX uses the OR operator.
+            lic = re.sub(r"\s*/\s*", " OR ", lic)
+            if location == "crates.io":
+                name = quote(p["name"], safe="")
+                crate_version = quote(p["version"], safe="")
+                location = f"https://crates.io/api/v1/crates/{name}/{crate_version}/download"
         spdx_packages.append({
             "SPDXID": pkg_id,
             "name": p["name"],
             "versionInfo": p["version"],
-            "downloadLocation": p.get("source", "NOASSERTION"),
-            "licenseConcluded": lic if lic != "NOASSERTION" else "NOASSERTION",
-            "licenseDeclared": lic if lic != "NOASSERTION" else "NOASSERTION",
+            "downloadLocation": location,
+            "licenseConcluded": lic,
+            "licenseDeclared": lic,
             "filesAnalyzed": False,
         })
         relationships.append({

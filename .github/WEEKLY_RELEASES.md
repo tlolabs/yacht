@@ -1,12 +1,12 @@
 # Weekly direct downloads
 
-The Sunday 16:17 UTC schedule processes only unattempted, publication-ready version tags. No push,
+The Friday 16:17 UTC schedule processes only unattempted, publication-ready version tags. No push,
 PR, tag-event or automatic retry trigger is added. Existing
 baseline and durable claims remain unchanged. Moved baseline tags fail closed. AVID Core has its own Saturday
 workflow; this repository does not schedule it.
 
 An owner-authorized manual dispatch can process one exact existing version tag
-without waiting for Sunday. Dispatch the active workflow from `main` and supply
+without waiting for Friday. Dispatch the active workflow from `main` and supply
 the required `tag` input; dispatches from other refs do not select work. The input
 must match the same version-tag pattern and is escaped before selection and the
 pre-claim identity refresh. Missing tags fail explicitly. This path uses all the

@@ -40,9 +40,20 @@ fn strip_ascii_prefix<'a>(text: &'a OsStr, prefix: &str) -> Option<&'a OsStr> {
     Some(unsafe { OsStr::from_encoded_bytes_unchecked(suffix) })
 }
 fn path(text: &OsStr) -> PathBuf {
-    let rest = strip_ascii_prefix(text, "~/").or_else(|| strip_ascii_prefix(text, r"~\"));
+    expand_path(text, || {
+        std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE"))
+    })
+}
+fn expand_path(text: &OsStr, home: impl FnOnce() -> Option<OsString>) -> PathBuf {
+    let rest = strip_ascii_prefix(text, "~/").or_else(|| {
+        if cfg!(windows) {
+            strip_ascii_prefix(text, r"~\")
+        } else {
+            None
+        }
+    });
     if text == "~" || rest.is_some() {
-        if let Some(home) = std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE")) {
+        if let Some(home) = home() {
             let home = PathBuf::from(home);
             return match rest {
                 Some(rest) => home.join(rest),
@@ -272,6 +283,22 @@ mod tests {
         assert!(run(vec!["--".into(), "--help".into()], &|| false).is_err());
         // An option value is data, even when it happens to spell a help flag.
         assert!(run(vec!["--table-class".into(), "--help".into()], &|| false).is_err());
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn unix_preserves_literal_backslash_after_tilde() {
+        let literal = OsStr::new(r"~\notes.csv");
+        assert_eq!(
+            expand_path(literal, || Some(OsString::from("/synthetic-home"))),
+            PathBuf::from(literal)
+        );
+        assert_eq!(
+            expand_path(OsStr::new("~/notes.csv"), || Some(OsString::from(
+                "/synthetic-home"
+            ))),
+            PathBuf::from("/synthetic-home/notes.csv")
+        );
     }
 
     #[cfg(unix)]

@@ -1,6 +1,6 @@
 # Releasing YACHT
 
-The Git tag is the release version: stable `vMAJOR.MINOR.PATCH`, prerelease `vMAJOR.MINOR.PATCH-beta.N` or `-rc.N`. Embedded/package version omits the `v`. `Cargo.toml` supplies the version to the build; CI must compare it with the tag and fail on a mismatch. The current source version is 2.1.6. The earlier 2.1.2 release candidates are development builds: their workflow artifacts are not production signed. Production automatic-update trust remains unconfigured; a notarized direct download does not enable that channel.
+The Git tag is the release version: stable `vMAJOR.MINOR.PATCH`, prerelease `vMAJOR.MINOR.PATCH-beta.N` or `-rc.N`. Embedded/package version omits the `v`. `Cargo.toml` supplies the version to the build; CI must compare it with the tag and fail on a mismatch. The current source version is 2.1.7. The earlier 2.1.2 release candidates are development builds: their workflow artifacts are not production signed. Production automatic-update trust remains unconfigured; a notarized direct download does not enable that channel.
 
 ## Release categories
 
@@ -17,6 +17,8 @@ Historical development releases remain direct downloads for community testing. T
 GitHub Releases are the canonical direct download and update source. The candidate updater uses signed GitHub Release metadata and native adapters; see [the update release contract](updater/RELEASE-CONTRACT.md). Production keys and full installation qualification are still required. A future project website should link to GitHub releases. Native app stores, if used, are the exception.
 
 ## Target stable pipeline
+
+For a requested Codex, Gemini, and Copilot release review, follow the [release audit loop](RELEASE-AUDIT.md) before building the final candidate.
 
 1. Review the [licensing audit](LICENSE_AUDIT.md), exact bundled third-party notices, test evidence, and [support matrix](SUPPORT_MATRIX.md). Resolve the Windows package questions before calling that artifact GPL compliant.
 2. Update the next version in `Cargo.toml`, run `script/sync_version.py`, and verify the generated macOS/Windows metadata. Review the changelog and release notes. Thomas Lothian creates an annotated tag; CI checks the tag's version and source commit. Cryptographic tag signing is optional.

@@ -20,6 +20,18 @@ impl Write for Excerpt {
     fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
         let remaining = self.budget.saturating_sub(self.bytes.len());
         let n = bytes.len().min(remaining);
+        let required = self.bytes.len() + n;
+        if required > self.bytes.capacity() {
+            // Vec's automatic doubling could exceed the byte budget just as
+            // a wide or heavily escaped preview fills the sink.
+            let capacity = self
+                .bytes
+                .capacity()
+                .saturating_mul(2)
+                .min(self.budget)
+                .max(required);
+            self.bytes.reserve_exact(capacity - self.bytes.len());
+        }
         self.bytes.extend_from_slice(&bytes[..n]);
         if n < bytes.len() {
             self.truncated = true;
@@ -102,6 +114,11 @@ pub fn generate_with_renderer(
         .saturating_mul(100);
     let mut unavailable = count == 0 && !table.rows.is_empty();
     let mut html = String::new();
+    let preview_style = if inline && !unavailable {
+        html::qt_preview_style(style)
+    } else {
+        None
+    };
     let render_mode = if inline {
         html::OutputMode::Table
     } else {
@@ -123,7 +140,14 @@ pub fn generate_with_renderer(
             row_count: 0,
             row_end: 0,
         };
-        let result = html::write_output(table, style, Some(count), render_mode, &mut sink, cancel);
+        let result = html::write_output(
+            table,
+            preview_style.as_ref().unwrap_or(style),
+            Some(count),
+            render_mode,
+            &mut sink,
+            cancel,
+        );
         if let Err(crate::Error::Cancelled) = result {
             return Err(crate::Error::Cancelled);
         }
@@ -136,7 +160,7 @@ pub fn generate_with_renderer(
                 // rather than rendering the same large table again at a lower limit.
                 count = sink.row_count;
                 sink.excerpt.bytes.truncate(sink.row_end);
-                sink.excerpt.bytes.extend_from_slice(sink.footer);
+                sink.excerpt.write_all(sink.footer)?;
                 html = sink.excerpt.text();
             }
         } else {
@@ -144,7 +168,8 @@ pub fn generate_with_renderer(
             html = sink.excerpt.text();
         }
     }
-    let (source, truncated) = if mode == render_mode
+    let (source, truncated) = if preview_style.is_none()
+        && mode == render_mode
         && !unavailable
         && (table.rows.len() <= count || html.len().saturating_sub(footer.len()) >= SOURCE_BUDGET)
     {
@@ -181,4 +206,27 @@ pub fn generate_with_renderer(
         source_truncated: truncated,
         preview_unavailable: unavailable,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn excerpt_growth_stays_within_budget_even_when_a_write_has_to_stop() {
+        let mut excerpt = Excerpt {
+            bytes: Vec::with_capacity(20),
+            truncated: false,
+            budget: 31,
+        };
+        excerpt.write_all(b"01234567890123456789").unwrap();
+        excerpt.write_all(b"12345678").unwrap();
+        assert_eq!(excerpt.bytes.len(), 28);
+        assert!(excerpt.bytes.capacity() <= 31);
+        assert!(excerpt.write_all("é😺".as_bytes()).is_err());
+        assert!(excerpt.truncated);
+        assert_eq!(excerpt.bytes.len(), 31);
+        assert!(excerpt.bytes.capacity() <= 31);
+        assert_eq!(excerpt.text(), "0123456789012345678912345678é");
+    }
 }

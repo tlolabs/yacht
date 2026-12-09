@@ -52,7 +52,10 @@ pub fn is_numeric(text: &str) -> bool {
         if (first.is_ascii_digit() || first == b'+' || first == b'-') && last.is_ascii_digit() {
             bytes
         } else if first < 128
+            // str::trim uses Unicode whitespace, where VT is whitespace
+            // even though u8::is_ascii_whitespace excludes it.
             && !first.is_ascii_whitespace()
+            && first != b'\x0b'
             && !first.is_ascii_digit()
             && first != b'+'
             && first != b'-'
@@ -69,13 +72,14 @@ pub fn is_numeric(text: &str) -> bool {
     if !first.is_ascii_digit() && first != b'+' && first != b'-' {
         return false;
     }
-    let mut digits = 0;
+    let unsigned = &bytes[usize::from(matches!(first, b'+' | b'-'))..];
+    let Some(prefix) = unsigned.iter().position(|byte| !byte.is_ascii_digit()) else {
+        return !unsigned.is_empty();
+    };
+    let mut digits = prefix;
     let mut grouped = false;
     let mut fraction = false;
-    for (index, &b) in bytes.iter().enumerate() {
-        if index == 0 && (b == b'+' || b == b'-') {
-            continue;
-        }
+    for &b in &unsigned[prefix..] {
         if b.is_ascii_digit() {
             digits += 1;
             continue;
@@ -134,6 +138,123 @@ fn escaped(text: &str, out: &mut impl Write, cancel: Cancel<'_>) -> Result<()> {
     Ok(())
 }
 
+struct Hsl {
+    hue: f32,
+    saturation: f32,
+    lightness: f32,
+    alpha: f32,
+}
+
+fn parse_hsl(bg: &str) -> Option<Hsl> {
+    let inner = bg
+        .strip_prefix("hsl(")
+        .or_else(|| bg.strip_prefix("hsla("))?
+        .strip_suffix(')')?;
+    if inner.contains(',') {
+        let mut parts = inner.split(',').map(str::trim);
+        return hsl_components(&mut parts, true, None);
+    }
+    let (components, alpha) = inner
+        .split_once('/')
+        .map_or((inner, None), |(components, alpha)| {
+            (components, Some(alpha.trim()))
+        });
+    let mut parts = components.split_ascii_whitespace();
+    hsl_components(&mut parts, false, alpha)
+}
+
+fn hsl_components<'a>(
+    parts: &mut impl Iterator<Item = &'a str>,
+    legacy: bool,
+    alpha: Option<&str>,
+) -> Option<Hsl> {
+    let number = |text: &str| {
+        if !text.as_bytes().last().is_some_and(u8::is_ascii_digit) {
+            return None;
+        }
+        text.parse::<f32>().ok().filter(|n| n.is_finite())
+    };
+    let channel = |text: &str| {
+        let numeric = text
+            .strip_suffix('%')
+            .or_else(|| (!legacy).then_some(text))?;
+        Some(number(numeric)?.clamp(0.0, 100.0))
+    };
+    let hue = number(parts.next()?)?.rem_euclid(360.0);
+    let saturation = channel(parts.next()?)?;
+    let lightness = channel(parts.next()?)?;
+    let alpha = if legacy { parts.next() } else { alpha };
+    if parts.next().is_some() {
+        return None;
+    }
+    let alpha = match alpha {
+        Some(text) if text.ends_with('%') => number(text.strip_suffix('%')?)? / 100.0,
+        Some(text) => number(text)?,
+        None => 1.0,
+    }
+    .clamp(0.0, 1.0);
+    Some(Hsl {
+        hue,
+        saturation,
+        lightness,
+        alpha,
+    })
+}
+
+impl Hsl {
+    fn brightness(&self) -> f32 {
+        let hue = self.hue / 60.0;
+        let lightness = self.lightness / 100.0;
+        let chroma = (1.0 - (2.0 * lightness - 1.0).abs()) * (self.saturation / 100.0);
+        let other = chroma * (1.0 - (hue % 2.0 - 1.0).abs());
+        let (r, g, b) = match hue as u8 {
+            0 => (chroma, other, 0.0),
+            1 => (other, chroma, 0.0),
+            2 => (0.0, chroma, other),
+            3 => (0.0, other, chroma),
+            4 => (other, 0.0, chroma),
+            _ => (chroma, 0.0, other),
+        };
+        let offset = lightness - chroma / 2.0;
+        let rgb_brightness = 0.2126 * r + 0.7152 * g + 0.0722 * b + offset;
+        // A translucent fill composites against the default light page canvas.
+        (rgb_brightness * self.alpha + (1.0 - self.alpha)) * 255.0
+    }
+}
+
+pub(crate) fn qt_preview_style(style: &Style) -> Option<Style> {
+    // QTextDocument accepts the legacy function syntax and hue range.
+    type ColorField = fn(&mut Style) -> &mut String;
+    let fields: [(&str, ColorField); 6] = [
+        (&style.border_color, |s| &mut s.border_color),
+        (&style.header_bg, |s| &mut s.header_bg),
+        (&style.header_text_color, |s| &mut s.header_text_color),
+        (&style.body_bg, |s| &mut s.body_bg),
+        (&style.zebra_bg, |s| &mut s.zebra_bg),
+        (&style.first_column_bg, |s| &mut s.first_column_bg),
+    ];
+    let mut normalized = None;
+    for (value, field) in fields {
+        if let Some(Hsl {
+            hue,
+            saturation,
+            lightness,
+            alpha,
+        }) = parse_hsl(value)
+        {
+            let color = if alpha == 1.0 {
+                format!("hsl({hue}, {saturation}%, {lightness}%)")
+            } else {
+                format!("hsla({hue}, {saturation}%, {lightness}%, {alpha})")
+            };
+            if color != value {
+                *field(normalized.get_or_insert_with(|| style.clone())) = color;
+            }
+        }
+    }
+    normalized
+}
+
 pub fn accessible_text_color(bg: &str) -> &'static str {
     let trimmed = bg.trim();
     let lower = trimmed.to_ascii_lowercase();
@@ -168,6 +289,13 @@ pub fn accessible_text_color(bg: &str) -> &'static str {
                 return if lum < 128.0 { "#ffffff" } else { "#222222" };
             }
         }
+    }
+    if let Some(hsl) = parse_hsl(&lower) {
+        return if hsl.brightness() < 128.0 {
+            "#ffffff"
+        } else {
+            "#222222"
+        };
     }
     let hex = trimmed.strip_prefix('#').unwrap_or(trimmed);
     if !hex.is_ascii() {

@@ -4,6 +4,22 @@ All notable changes are recorded here. Earlier releases remain in Git history.
 
 ## [Unreleased]
 
+## [2.1.7] — 2026-12-08
+
+### Changed
+
+- Update locked dependencies, Sparkle to 2.10.1, and the Rust toolchain to 1.100.0.
+- Reduce copies for unquoted CSV fields and streamline integer detection.
+- Refresh dependency inventories, release SBOM metadata, and audit records.
+- Document the Codex, Gemini, and Copilot release audit loop.
+
+### Fixed
+
+- Keep preview buffer growth within its configured byte budget.
+- Account for HSL and HSLA backgrounds when selecting readable text colors.
+- Preserve literal backslashes after a tilde in Unix CLI paths.
+- Label the macOS batch results list accurately for accessibility.
+
 ## [2.1.6] — 2026-11-19
 
 ### Fixed

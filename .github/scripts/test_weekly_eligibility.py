@@ -185,7 +185,7 @@ class EligibilityTests(unittest.TestCase):
     def test_active_workflow_wires_both_gates_and_keeps_schedule(self):
         workflow = Path(__file__).resolve().parents[1] / 'workflows/weekly-release-smoke.yml'
         text = workflow.read_text()
-        self.assertIn("cron: '17 16 * * 0'", text)
+        self.assertIn("cron: '17 16 * * 5'", text)
         self.assertIn('--require-mac-release --claim', text)
         self.assertIn('needs: [select, smoke, publish]', text)
         self.assertIn('--require-publication', text)

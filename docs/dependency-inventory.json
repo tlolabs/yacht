@@ -59,28 +59,28 @@
     {
       "ecosystem": "cargo",
       "name": "bumpalo",
-      "version": "3.20.3",
+      "version": "3.20.4",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
     {
       "ecosystem": "cargo",
       "name": "bytes",
-      "version": "1.12.1",
+      "version": "1.12.2",
       "source": "crates.io",
       "license": "MIT"
     },
     {
       "ecosystem": "cargo",
       "name": "cc",
-      "version": "1.4.7",
+      "version": "1.12.0",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
     {
       "ecosystem": "cargo",
       "name": "cfg-if",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
@@ -101,7 +101,7 @@
     {
       "ecosystem": "cargo",
       "name": "const-oid",
-      "version": "0.10.2",
+      "version": "0.10.3",
       "source": "crates.io",
       "license": "Apache-2.0 OR MIT"
     },
@@ -122,7 +122,7 @@
     {
       "ecosystem": "cargo",
       "name": "ctrlc",
-      "version": "3.5.2",
+      "version": "3.5.3",
       "source": "crates.io",
       "license": "MIT/Apache-2.0"
     },
@@ -150,7 +150,7 @@
     {
       "ecosystem": "cargo",
       "name": "errno",
-      "version": "0.3.14",
+      "version": "0.3.15",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
@@ -164,14 +164,14 @@
     {
       "ecosystem": "cargo",
       "name": "find-msvc-tools",
-      "version": "0.1.13",
+      "version": "0.1.16",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
     {
       "ecosystem": "cargo",
       "name": "form_urlencoded",
-      "version": "1.2.2",
+      "version": "1.2.3",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
@@ -269,70 +269,70 @@
     {
       "ecosystem": "cargo",
       "name": "hyper",
-      "version": "1.11.1",
+      "version": "1.13.0",
       "source": "crates.io",
       "license": "MIT"
     },
     {
       "ecosystem": "cargo",
       "name": "hyper-rustls",
-      "version": "0.27.9",
+      "version": "0.27.10",
       "source": "crates.io",
       "license": "Apache-2.0 OR ISC OR MIT"
     },
     {
       "ecosystem": "cargo",
       "name": "hyper-util",
-      "version": "0.1.20",
+      "version": "0.1.21",
       "source": "crates.io",
       "license": "MIT"
     },
     {
       "ecosystem": "cargo",
       "name": "icu_collections",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "source": "crates.io",
       "license": "Unicode-3.0"
     },
     {
       "ecosystem": "cargo",
       "name": "icu_locale_core",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "source": "crates.io",
       "license": "Unicode-3.0"
     },
     {
       "ecosystem": "cargo",
       "name": "icu_normalizer",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "source": "crates.io",
       "license": "Unicode-3.0"
     },
     {
       "ecosystem": "cargo",
       "name": "icu_normalizer_data",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "source": "crates.io",
       "license": "Unicode-3.0"
     },
     {
       "ecosystem": "cargo",
       "name": "icu_properties",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "source": "crates.io",
       "license": "Unicode-3.0"
     },
     {
       "ecosystem": "cargo",
       "name": "icu_properties_data",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "source": "crates.io",
       "license": "Unicode-3.0"
     },
     {
       "ecosystem": "cargo",
       "name": "icu_provider",
-      "version": "2.3.1",
+      "version": "2.4.0",
       "source": "crates.io",
       "license": "Unicode-3.0"
     },
@@ -360,21 +360,21 @@
     {
       "ecosystem": "cargo",
       "name": "itoa",
-      "version": "1.0.18",
+      "version": "1.0.19",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
     {
       "ecosystem": "cargo",
       "name": "js-sys",
-      "version": "0.3.105",
+      "version": "0.3.107",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
     {
       "ecosystem": "cargo",
       "name": "libc",
-      "version": "0.2.189",
+      "version": "0.2.191",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
@@ -395,7 +395,7 @@
     {
       "ecosystem": "cargo",
       "name": "log",
-      "version": "0.4.34",
+      "version": "0.4.35",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
@@ -416,21 +416,21 @@
     {
       "ecosystem": "cargo",
       "name": "mio",
-      "version": "1.2.3",
+      "version": "1.2.5",
       "source": "crates.io",
       "license": "MIT"
     },
     {
       "ecosystem": "cargo",
       "name": "nix",
-      "version": "0.31.3",
+      "version": "0.32.0",
       "source": "crates.io",
       "license": "MIT"
     },
     {
       "ecosystem": "cargo",
       "name": "objc2",
-      "version": "0.6.4",
+      "version": "0.6.5",
       "source": "crates.io",
       "license": "MIT"
     },
@@ -458,7 +458,7 @@
     {
       "ecosystem": "cargo",
       "name": "pin-project-lite",
-      "version": "0.2.17",
+      "version": "0.2.18",
       "source": "crates.io",
       "license": "Apache-2.0 OR MIT"
     },
@@ -479,7 +479,7 @@
     {
       "ecosystem": "cargo",
       "name": "quinn",
-      "version": "0.11.11",
+      "version": "0.11.12",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
@@ -493,7 +493,7 @@
     {
       "ecosystem": "cargo",
       "name": "quinn-udp",
-      "version": "0.5.15",
+      "version": "0.5.16",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
@@ -514,7 +514,7 @@
     {
       "ecosystem": "cargo",
       "name": "rand",
-      "version": "0.10.2",
+      "version": "0.10.4",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
@@ -528,28 +528,28 @@
     {
       "ecosystem": "cargo",
       "name": "rand_pcg",
-      "version": "0.10.2",
+      "version": "0.10.3",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
     {
       "ecosystem": "cargo",
       "name": "regex",
-      "version": "1.13.1",
+      "version": "1.13.2",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
     {
       "ecosystem": "cargo",
       "name": "regex-automata",
-      "version": "0.4.18",
+      "version": "0.4.19",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
     {
       "ecosystem": "cargo",
       "name": "regex-syntax",
-      "version": "0.8.11",
+      "version": "0.8.12",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
@@ -577,7 +577,7 @@
     {
       "ecosystem": "cargo",
       "name": "rustix",
-      "version": "1.1.4",
+      "version": "1.1.6",
       "source": "crates.io",
       "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT"
     },
@@ -591,14 +591,14 @@
     {
       "ecosystem": "cargo",
       "name": "rustls-pki-types",
-      "version": "1.15.1",
+      "version": "1.16.0",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
     {
       "ecosystem": "cargo",
       "name": "rustls-webpki",
-      "version": "0.103.16",
+      "version": "0.103.17",
       "source": "crates.io",
       "license": "ISC"
     },
@@ -647,7 +647,7 @@
     {
       "ecosystem": "cargo",
       "name": "serde_json",
-      "version": "1.0.151",
+      "version": "1.0.154",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
@@ -661,7 +661,7 @@
     {
       "ecosystem": "cargo",
       "name": "sha2",
-      "version": "0.11.0",
+      "version": "0.11.2",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
@@ -682,7 +682,7 @@
     {
       "ecosystem": "cargo",
       "name": "smallvec",
-      "version": "1.16.1",
+      "version": "1.16.6",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
@@ -710,14 +710,7 @@
     {
       "ecosystem": "cargo",
       "name": "syn",
-      "version": "2.0.119",
-      "source": "crates.io",
-      "license": "MIT OR Apache-2.0"
-    },
-    {
-      "ecosystem": "cargo",
-      "name": "syn",
-      "version": "3.0.5",
+      "version": "3.0.10",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
@@ -731,7 +724,7 @@
     {
       "ecosystem": "cargo",
       "name": "synstructure",
-      "version": "0.13.2",
+      "version": "0.14.0",
       "source": "crates.io",
       "license": "MIT"
     },
@@ -759,7 +752,7 @@
     {
       "ecosystem": "cargo",
       "name": "tinystr",
-      "version": "0.8.4",
+      "version": "0.8.5",
       "source": "crates.io",
       "license": "Unicode-3.0"
     },
@@ -773,14 +766,14 @@
     {
       "ecosystem": "cargo",
       "name": "tokio",
-      "version": "1.53.3",
+      "version": "1.54.1",
       "source": "crates.io",
       "license": "MIT"
     },
     {
       "ecosystem": "cargo",
       "name": "tokio-rustls",
-      "version": "0.26.5",
+      "version": "0.26.6",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
@@ -843,7 +836,7 @@
     {
       "ecosystem": "cargo",
       "name": "unicode-ident",
-      "version": "1.0.24",
+      "version": "1.0.27",
       "source": "crates.io",
       "license": "(MIT OR Apache-2.0) AND Unicode-3.0"
     },
@@ -857,21 +850,28 @@
     {
       "ecosystem": "cargo",
       "name": "url",
-      "version": "2.5.8",
+      "version": "2.5.9",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
     {
       "ecosystem": "cargo",
       "name": "utf8_iter",
-      "version": "1.0.4",
+      "version": "1.1.0",
+      "source": "crates.io",
+      "license": "Apache-2.0 OR MIT"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "utf_types",
+      "version": "1.0.0",
       "source": "crates.io",
       "license": "Apache-2.0 OR MIT"
     },
     {
       "ecosystem": "cargo",
       "name": "want",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "source": "crates.io",
       "license": "MIT"
     },
@@ -885,42 +885,42 @@
     {
       "ecosystem": "cargo",
       "name": "wasm-bindgen",
-      "version": "0.2.128",
+      "version": "0.2.130",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
     {
       "ecosystem": "cargo",
       "name": "wasm-bindgen-futures",
-      "version": "0.4.78",
+      "version": "0.4.80",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
     {
       "ecosystem": "cargo",
       "name": "wasm-bindgen-macro",
-      "version": "0.2.128",
+      "version": "0.2.130",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
     {
       "ecosystem": "cargo",
       "name": "wasm-bindgen-macro-support",
-      "version": "0.2.128",
+      "version": "0.2.130",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
     {
       "ecosystem": "cargo",
       "name": "wasm-bindgen-shared",
-      "version": "0.2.128",
+      "version": "0.2.130",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
     {
       "ecosystem": "cargo",
       "name": "web-sys",
-      "version": "0.3.105",
+      "version": "0.3.107",
       "source": "crates.io",
       "license": "MIT OR Apache-2.0"
     },
@@ -934,7 +934,7 @@
     {
       "ecosystem": "cargo",
       "name": "webpki-roots",
-      "version": "1.0.10",
+      "version": "1.0.12",
       "source": "crates.io",
       "license": "CDLA-Permissive-2.0"
     },
@@ -1032,14 +1032,14 @@
     {
       "ecosystem": "cargo",
       "name": "yoke",
-      "version": "0.8.3",
+      "version": "0.8.4",
       "source": "crates.io",
       "license": "Unicode-3.0"
     },
     {
       "ecosystem": "cargo",
       "name": "yoke-derive",
-      "version": "0.8.2",
+      "version": "0.8.4",
       "source": "crates.io",
       "license": "Unicode-3.0"
     },
@@ -1053,14 +1053,14 @@
     {
       "ecosystem": "cargo",
       "name": "zerofrom-derive",
-      "version": "0.1.7",
+      "version": "0.1.8",
       "source": "crates.io",
       "license": "Unicode-3.0"
     },
     {
       "ecosystem": "cargo",
       "name": "zeroize",
-      "version": "1.9.0",
+      "version": "1.9.2",
       "source": "crates.io",
       "license": "Apache-2.0 OR MIT"
     },
@@ -1074,14 +1074,14 @@
     {
       "ecosystem": "cargo",
       "name": "zerovec",
-      "version": "0.11.8",
+      "version": "0.11.9",
       "source": "crates.io",
       "license": "Unicode-3.0"
     },
     {
       "ecosystem": "cargo",
       "name": "zerovec-derive",
-      "version": "0.11.6",
+      "version": "0.11.7",
       "source": "crates.io",
       "license": "Unicode-3.0"
     },
@@ -1095,8 +1095,8 @@
     {
       "ecosystem": "swiftpm",
       "name": "Sparkle",
-      "version": "2.9.6",
-      "revision": "ac2def288cbff5cfc7df3ffef6abdf45b72bcb0a",
+      "version": "2.10.1",
+      "revision": "ab7d71291238df6e0492143b120c9b696a35f603",
       "source": "https://github.com/sparkle-project/Sparkle",
       "license": "MIT"
     }

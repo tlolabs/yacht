@@ -76,13 +76,16 @@ impl Parser {
             why
         ))
     }
+    fn decode_field(&self, bytes: &[u8]) -> Result<String> {
+        std::str::from_utf8(bytes)
+            .map(str::to_owned)
+            .map_err(|_| self.fail("input is not valid UTF-8. Save the file as UTF-8 CSV."))
+    }
     fn field(&mut self) -> Result<()> {
         let value = if self.field.is_empty() {
             String::new()
         } else {
-            std::str::from_utf8(&self.field)
-                .map_err(|_| self.fail("input is not valid UTF-8. Save the file as UTF-8 CSV."))?
-                .to_owned()
+            self.decode_field(&self.field)?
         };
         self.row.push(value);
         self.field.clear();
@@ -92,6 +95,11 @@ impl Parser {
         if self.started {
             self.field()?;
         }
+        self.finish_row();
+        Ok(())
+    }
+    #[inline]
+    fn finish_row(&mut self) {
         let row = if self.row.is_empty() {
             // Blank records need no cell storage. Reuse the scratch vector for
             // the next nonblank record instead of retaining it in an empty row.
@@ -107,7 +115,12 @@ impl Parser {
         }
         self.started = false;
         self.state = State::Start;
-        Ok(())
+    }
+    #[inline]
+    fn finish_line(&mut self, ending: u8) {
+        self.skip_lf = ending == b'\r';
+        self.line += 1;
+        self.previous_cr = self.skip_lf;
     }
     fn consume(&mut self, bytes: &[u8], cancel: Cancel<'_>) -> Result<()> {
         let mut i = 0;
@@ -176,9 +189,7 @@ impl Parser {
                 i += 1;
             } else if b == b'\n' || b == b'\r' {
                 self.row()?;
-                self.skip_lf = b == b'\r';
-                self.line += 1;
-                self.previous_cr = b == b'\r';
+                self.finish_line(b);
                 i += 1;
             } else {
                 match self.state {
@@ -196,8 +207,25 @@ impl Parser {
                             }
                             if i > start {
                                 check(cancel)?;
-                                self.field.extend_from_slice(&bytes[start..i]);
                                 self.previous_cr = false;
+                                // A complete unquoted field in this input chunk
+                                // can be copied directly into its final string.
+                                // Keep buffering at chunk edges and before errors.
+                                if let Some(&ending) = bytes.get(i).filter(|&&next| {
+                                    next == self.delimiter || matches!(next, b'\r' | b'\n')
+                                }) {
+                                    let value = self.decode_field(&bytes[start..i])?;
+                                    self.row.push(value);
+                                    i += 1;
+                                    if ending == self.delimiter {
+                                        self.state = State::Start;
+                                    } else {
+                                        self.finish_row();
+                                        self.finish_line(ending);
+                                    }
+                                } else {
+                                    self.field.extend_from_slice(&bytes[start..i]);
+                                }
                             }
                         }
                     }
